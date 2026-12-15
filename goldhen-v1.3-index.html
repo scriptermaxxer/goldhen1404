@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GoldHEN Host | PS4 Firmware 14.02 / 14.04</title>
+  <meta name="description" content="GoldHEN status and launcher page for PS4 firmware 14.02 and 14.04." />
+  <style>
+    :root{
+      --bg:#060606;
+      --panel:#101010;
+      --panel-2:#151515;
+      --line:#262626;
+      --muted:#9c9c9c;
+      --text:#f5f5f5;
+      --gold:#f4c34b;
+      --gold-2:#ffde8a;
+      --green:#4de08a;
+      --amber:#ffb347;
+      --red:#ff5b5b;
+      --shadow:0 10px 30px rgba(0,0,0,.45);
+      --radius:20px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,Arial,Helvetica,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(244,195,75,.18), transparent 28%),
+        radial-gradient(circle at left center, rgba(244,195,75,.08), transparent 24%),
+        linear-gradient(180deg,#0a0a0a 0%, #050505 100%);
+      min-height:100vh;
+    }
+    a{color:var(--gold-2);text-decoration:none}
+    img{max-width:100%;display:block}
+    .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+    .topbar{
+      position:sticky;top:0;z-index:50;
+      backdrop-filter: blur(14px);
+      background:rgba(7,7,7,.84);
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .nav{
+      display:flex;align-items:center;justify-content:space-between;gap:16px;
+      min-height:76px;
+    }
+    .brand{display:flex;align-items:center;gap:14px;font-weight:800;letter-spacing:.2px}
+    .brand-badge{
+      width:44px;height:44px;border-radius:14px;
+      background:linear-gradient(135deg,#312405,#7d5b14 50%,#f4c34b 100%);
+      box-shadow:0 0 0 1px rgba(255,255,255,.08), 0 8px 24px rgba(244,195,75,.18);
+      display:grid;place-items:center;overflow:hidden;
+    }
+    .brand small{display:block;color:var(--muted);font-weight:600;font-size:12px;letter-spacing:1.4px;text-transform:uppercase}
+    .menu{
+      display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;
+    }
+    .menu a,.menu button{
+      color:#ededed;background:transparent;border:1px solid transparent;border-radius:999px;
+      padding:11px 16px;font:inherit;font-weight:600;cursor:pointer;
+    }
+    .menu a:hover,.menu button:hover{border-color:#383838;background:#111}
+    .menu .cta{
+      background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#17140a;border:none;
+      box-shadow:0 10px 24px rgba(244,195,75,.24);
+    }
+    .hero{padding:38px 0 24px}
+    .hero-grid{
+      display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;
+    }
+    .eyebrow{
+      display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border-radius:999px;
+      background:rgba(244,195,75,.12);color:var(--gold-2);border:1px solid rgba(244,195,75,.18);
+      font-size:12px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;
+    }
+    h1{
+      margin:16px 0 14px;font-size:clamp(38px,6vw,72px);line-height:.97;letter-spacing:-1.8px;
+    }
+    .hero p{color:#c9c9c9;font-size:18px;line-height:1.7;max-width:720px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      padding:14px 18px;border-radius:14px;border:1px solid #303030;background:#111;color:#f2f2f2;
+      font-weight:700;cursor:pointer;text-decoration:none;box-shadow:var(--shadow)
+    }
+    .btn.primary{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#17140a;border-color:transparent}
+    .btn.ghost:hover,.btn:hover{transform:translateY(-1px)}
+    .hero-card,
+    .panel{
+      background:linear-gradient(180deg,rgba(21,21,21,.96),rgba(12,12,12,.96));
+      border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+    }
+    .hero-card{padding:18px;position:relative;overflow:hidden;min-height:360px}
+    .hero-card:before{
+      content:"";position:absolute;inset:auto -10% -18% auto;width:220px;height:220px;border-radius:50%;
+      background:radial-gradient(circle, rgba(244,195,75,.20), transparent 68%);
+    }
+    .goldhen-art{
+      aspect-ratio:4/3;border-radius:18px;overflow:hidden;border:1px solid #2f2b1d;background:#090909;
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.03);
+    }
+    .grid{display:grid;gap:18px}
+    .cards{grid-template-columns:repeat(2,minmax(0,1fr));margin:22px 0 8px}
+    .panel{padding:22px}
+    .status-tag{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+    .live{background:rgba(77,224,138,.12);color:#8cf0b4;border:1px solid rgba(77,224,138,.25)}
+    .testing{background:rgba(255,179,71,.12);color:#ffd28a;border:1px solid rgba(255,179,71,.25)}
+    .muted{color:var(--muted)}
+    .metric-title{font-size:13px;text-transform:uppercase;letter-spacing:1.2px;color:#b9b9b9;margin-bottom:10px}
+    .metric-value{font-size:30px;font-weight:800;letter-spacing:-.6px;margin:0 0 8px}
+    .split{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin:18px 0}
+    label{display:block;margin:0 0 10px;font-weight:700}
+    select{
+      width:100%;padding:15px 16px;border-radius:14px;border:1px solid #3b3b3b;background:#0c0c0c;color:#fff;
+      font:inherit;appearance:none;outline:none;
+    }
+    .controls{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+    pre{
+      white-space:pre-wrap;overflow-wrap:anywhere;margin:16px 0 0;padding:16px;border-radius:16px;
+      background:#080808;border:1px solid #202020;color:#f2d993;font:13px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;
+      min-height:128px;
+    }
+    .list{margin:0;padding-left:18px;color:#d7d7d7;line-height:1.7}
+    .footer{padding:34px 0 54px;color:#9b9b9b;font-size:14px}
+    .small{font-size:13px}
+    .notice{margin-top:14px;color:#c4c4c4}
+    @media (max-width: 900px){
+      .hero-grid,.split,.cards{grid-template-columns:1fr}
+      .nav{align-items:flex-start;padding:14px 0}
+      .menu{justify-content:flex-start}
+      h1{font-size:clamp(32px,12vw,56px)}
+    }
+    @media (max-width: 560px){
+      .menu a,.menu button{padding:10px 12px}
+      .hero{padding-top:26px}
+      .panel,.hero-card{padding:18px}
+      .brand span{font-size:15px}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="26" height="26" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M14 48C18.5 36 27 27.5 40 20C36.5 25.2 35 29.6 35 33.5C35 38.5 38.2 42.3 44 45C41.2 49.5 36.4 53 29.5 53C22.8 53 17.4 51.2 14 48Z" fill="#131006"/>
+            <path d="M15 46C19 35 27.5 27 41 19C38.2 24 37 28 37 31.5C37 36.1 39.8 39.6 45 42.2C42.5 47 37.2 50.6 29.7 50.6C23.6 50.6 18.8 49.2 15 46Z" fill="#F8D67B"/>
+            <path d="M24 17C28.5 12.5 35 10 42 10C39 12.5 37.3 15.5 37 18.3C36.8 20.8 38 23.1 40.4 25.2C34.5 26.4 29 28.9 23.8 32.5C22.2 27 22.3 21.8 24 17Z" fill="#F0B93B"/>
+          </svg>
+        </div>
+        <div>
+          <span>GoldHEN Host</span>
+          <small>PS4 Firmware Portal</small>
+        </div>
+      </div>
+      <nav class="menu" aria-label="Main menu">
+        <a href="#home">Home</a>
+        <a href="#firmware">Firmware</a>
+        <a href="#status">Status</a>
+        <a href="#resources">Resources</a>
+        <a class="cta" href="#launch">Open Launcher</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" id="home">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Dark Mode • English UI • GoldHEN Visual</div>
+          <h1>GoldHEN Portal<br>for PS4 <span style="color:var(--gold-2)">14.02 / 14.04</span></h1>
+          <p>
+            A cleaner, darker, more premium interface with an English menu, a GoldHEN themed hero visual,
+            and separate status handling for firmware <strong>14.02</strong> and <strong>14.04</strong>.
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#launch">Go to Launcher</a>
+            <a class="btn ghost" href="#status">View Firmware Status</a>
+          </div>
+          <p class="notice small">Firmware 14.02 is marked as available on this page. Firmware 14.04 remains in testing.</p>
+        </div>
+        <div class="hero-card">
+          <div class="goldhen-art" aria-label="GoldHEN themed image">
+            <svg viewBox="0 0 800 600" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GoldHEN themed artwork">
+              <defs>
+                <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0b0b0b"/>
+                  <stop offset="70%" stop-color="#151515"/>
+                  <stop offset="100%" stop-color="#070707"/>
+                </linearGradient>
+                <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ffecb3"/>
+                  <stop offset="50%" stop-color="#f4c34b"/>
+                  <stop offset="100%" stop-color="#9e7120"/>
+                </linearGradient>
+                <radialGradient id="glow" cx="50%" cy="40%" r="50%">
+                  <stop offset="0%" stop-color="rgba(244,195,75,.55)"/>
+                  <stop offset="100%" stop-color="rgba(244,195,75,0)"/>
+                </radialGradient>
+              </defs>
+              <rect width="800" height="600" fill="url(#bg)"/>
+              <circle cx="610" cy="160" r="130" fill="url(#glow)"/>
+              <rect x="36" y="34" width="728" height="532" rx="28" fill="none" stroke="#2b2416"/>
+              <text x="80" y="108" fill="#ffdf8f" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" letter-spacing="4">GOLDHEN VISUAL</text>
+              <text x="80" y="146" fill="#9e9e9e" font-family="Arial, Helvetica, sans-serif" font-size="18">PS4 custom host style artwork</text>
+              <g transform="translate(165 125)">
+                <path d="M208 320C102 320 56 268 56 211C56 157 92 103 152 68C171 57 189 49 218 39C186 72 176 100 176 125C176 177 207 213 271 241C250 290 236 320 208 320Z" fill="#efbc43" opacity=".92"/>
+                <path d="M280 69C299 35 344 12 398 15C365 31 348 55 345 84C342 115 361 142 399 166C341 171 278 191 215 228C195 157 219 107 280 69Z" fill="#d8a334"/>
+                <path d="M141 302C196 266 241 242 286 232C270 255 264 276 264 295C264 328 287 358 335 388C279 401 238 395 198 371C175 357 157 333 141 302Z" fill="#ffde8c"/>
+                <path d="M294 220C345 177 410 153 479 149C453 170 439 191 438 211C436 240 455 263 494 286C427 285 362 296 294 330C280 287 280 252 294 220Z" fill="#9f7120" opacity=".92"/>
+              </g>
+              <text x="80" y="507" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="800">GoldHEN</text>
+              <text x="80" y="545" fill="#c6c6c6" font-family="Arial, Helvetica, sans-serif" font-size="22">Firmware 14.02 live • 14.04 testing</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid cards" id="status">
+      <article class="panel">
+        <div class="status-tag live">● Available</div>
+        <p class="metric-title">Firmware</p>
+        <h2 class="metric-value">14.02</h2>
+        <p><strong>GoldHEN can be launched</strong> from the button below. This page treats 14.02 as the available option.</p>
+      </article>
+      <article class="panel">
+        <div class="status-tag testing">● Testing</div>
+        <p class="metric-title">Firmware</p>
+        <h2 class="metric-value">14.04</h2>
+        <p><strong>Testing only</strong>. The launcher stays disabled for this firmware on this version of the page.</p>
+      </article>
+    </section>
+
+    <section class="split" id="firmware">
+      <div class="panel" id="launch">
+        <h2>Launcher Panel</h2>
+        <p class="muted">Choose your real PS4 firmware version. The page will update the launcher behavior automatically.</p>
+        <label for="fw">Select firmware</label>
+        <select id="fw">
+          <option value="14.02">PS4 Firmware 14.02</option>
+          <option value="14.04">PS4 Firmware 14.04</option>
+        </select>
+        <div class="controls">
+          <button id="launchBtn" class="btn primary" type="button">Launch GoldHEN for 14.02</button>
+          <a class="btn ghost" href="https://github.com/GoldHEN/GoldHEN" target="_blank" rel="noopener noreferrer">Open GoldHEN Project</a>
+        </div>
+        <pre id="log" aria-live="polite">[READY] Select your firmware to continue.
+[INFO] 14.02 = launch available.
+[INFO] 14.04 = testing mode only.</pre>
+      </div>
+
+      <aside class="panel" id="resources">
+        <h2>Information</h2>
+        <ul class="list">
+          <li>Menu language is now fully English.</li>
+          <li>The visual design is darker and more modern.</li>
+          <li>A GoldHEN themed image is embedded directly in the page.</li>
+          <li>14.02 is treated as the usable option on this version.</li>
+          <li>14.04 remains labeled as testing.</li>
+        </ul>
+        <p class="muted small">Note: this is an unofficial UI. Update external links only if you trust the host you want to use.</p>
+      </aside>
+    </section>
+
+    <div class="footer">
+      GoldHEN Host UI v1.3 • English interface • Dark premium redesign
+    </div>
+  </main>
+
+  <script>
+    (function(){
+      var fw = document.getElementById('fw');
+      var launchBtn = document.getElementById('launchBtn');
+      var log = document.getElementById('log');
+      var externalHost = 'https://kmeps4.site/';
+
+      function syncState(){
+        if(fw.value === '14.02'){
+          launchBtn.disabled = false;
+          launchBtn.textContent = 'Launch GoldHEN for 14.02';
+          log.textContent = '[FIRMWARE] 14.02\n[STATUS] AVAILABLE\n[LOADER] GoldHEN launch is enabled on this page.\n[ACTION] Press the launch button to open the external host.';
+        } else {
+          launchBtn.disabled = true;
+          launchBtn.textContent = '14.04 Testing Only';
+          log.textContent = '[FIRMWARE] 14.04\n[STATUS] TESTING\n[LOADER] Disabled\n[INFO] This page marks 14.04 as testing only.';
+        }
+      }
+
+      fw.addEventListener('change', syncState);
+      launchBtn.addEventListener('click', function(){
+        if(fw.value !== '14.02') return;
+        log.textContent = '[FIRMWARE] 14.02\n[STATUS] AVAILABLE\n[ACTION] Opening external host...';
+        window.open(externalHost, '_blank', 'noopener');
+      });
+      syncState();
+    })();
+  </script>
+</body>
+</html>
